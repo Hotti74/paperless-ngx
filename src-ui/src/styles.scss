@@ -938,3 +938,15 @@ body { --pngx-primary:240,84%; --pngx-primary-lightness:68%; }
   body:has(.hilli-panel) main.col-sidebar-expanded { width:calc(100% - var(--pngx-sidebar-expanded-width) - 370px); margin-right:370px !important; }
   body:has(.hilli-panel) main.col-slim { width:calc(100% - 56px - 370px); margin-right:370px !important; }
 }
+@media (min-width:1200px) and (max-width:1399px) {
+  body:has(.hilli-panel) main .row-cols-paperless-cards > * { width:50% !important; }
+}
+@media (min-width:1400px) and (max-width:1599px) {
+  body:has(.hilli-panel) main .row-cols-paperless-cards > * { width:33.333333% !important; }
+}
+@media (min-width:1600px) and (max-width:1999px) {
+  body:has(.hilli-panel) main .row-cols-paperless-cards > * { width:25% !important; }
+}
+@media (min-width:2000px) {
+  body:has(.hilli-panel) main .row-cols-paperless-cards > * { width:20% !important; }
+}

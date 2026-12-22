@@ -1,97 +1,48 @@
-import {
-  CdkDragDrop,
-  CdkDragEnd,
-  CdkDragStart,
-  DragDropModule,
-  moveItemInArray,
-} from '@angular/cdk/drag-drop'
-import { Component, inject, signal } from '@angular/core'
+import { DatePipe, DecimalPipe } from '@angular/common'
+import { HttpClient } from '@angular/common/http'
+import { Component, inject, OnInit, signal } from '@angular/core'
 import { RouterModule } from '@angular/router'
-import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons'
-import { TourNgBootstrap, TourService } from 'ngx-ui-tour-ng-bootstrap'
-import { SavedView } from 'src/app/data/saved-view'
+import { Document } from 'src/app/data/document'
+import { Results } from 'src/app/data/results'
 import { IfPermissionsDirective } from 'src/app/directives/if-permissions.directive'
-import { SavedViewService } from 'src/app/services/rest/saved-view.service'
-import { SettingsService } from 'src/app/services/settings.service'
-import { ToastService } from 'src/app/services/toast.service'
 import { environment } from 'src/environments/environment'
-import { PageHeaderComponent } from '../common/page-header/page-header.component'
 import { ComponentWithPermissions } from '../with-permissions/with-permissions.component'
-import { SavedViewWidgetComponent } from './widgets/saved-view-widget/saved-view-widget.component'
-import { StatisticsWidgetComponent } from './widgets/statistics-widget/statistics-widget.component'
 import { UploadFileWidgetComponent } from './widgets/upload-file-widget/upload-file-widget.component'
-import { WelcomeWidgetComponent } from './widgets/welcome-widget/welcome-widget.component'
+
+interface DashboardStatistics {
+  documents_total?: number
+  documents_inbox?: number
+  tag_count?: number
+}
 
 @Component({
   selector: 'pngx-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  imports: [
-    PageHeaderComponent,
-    SavedViewWidgetComponent,
-    StatisticsWidgetComponent,
-    UploadFileWidgetComponent,
-    WelcomeWidgetComponent,
-    IfPermissionsDirective,
-    DragDropModule,
-    TourNgBootstrap,
-    NgxBootstrapIconsModule,
-    RouterModule,
-  ],
+  imports: [DatePipe, DecimalPipe, RouterModule, IfPermissionsDirective, UploadFileWidgetComponent],
 })
-export class DashboardComponent extends ComponentWithPermissions {
-  settingsService = inject(SettingsService)
-  savedViewService = inject(SavedViewService)
-  private tourService = inject(TourService)
-  private toastService = inject(ToastService)
+export class DashboardComponent extends ComponentWithPermissions implements OnInit {
+  private http = inject(HttpClient)
+  stats = signal<DashboardStatistics | null>(null)
+  documents = signal<Document[]>([])
+  documentsLoading = signal(true)
+  documentsError = signal(false)
 
-  readonly dashboardViews = signal<SavedView[]>([])
-  constructor() {
-    super()
+  displayName(doc: Document): string {
+    const readable = [doc.title, doc.original_file_name].find(
+      value => value && !/^[a-f0-9]{64}(?:\.[a-z0-9]+)?$/i.test(value.trim())
+    )
+    return readable || `Dokument #${doc.id}`
+  }
 
-    this.savedViewService.listAll().subscribe(() => {
-      this.dashboardViews.set(this.savedViewService.dashboardViews)
+  ngOnInit(): void {
+    this.http.get<DashboardStatistics>(`${environment.apiBaseUrl}statistics/`).subscribe({
+      next: value => this.stats.set(value),
+      error: () => this.stats.set(null),
     })
-  }
-
-  get subtitle() {
-    if (this.settingsService.displayName) {
-      return $localize`Hello ${this.settingsService.displayName}, welcome to ${environment.appTitle}`
-    } else {
-      return $localize`Welcome to ${environment.appTitle}`
-    }
-  }
-
-  completeTour() {
-    if (this.tourService.getStatus() !== 0) {
-      this.tourService.end() // will call settingsService.completeTour()
-    } else {
-      this.settingsService.completeTour()
-    }
-  }
-
-  onDragStart(event: CdkDragStart) {
-    this.settingsService.globalDropzoneEnabled.set(false)
-  }
-
-  onDragEnd(event: CdkDragEnd) {
-    this.settingsService.globalDropzoneEnabled.set(true)
-  }
-
-  onDrop(event: CdkDragDrop<SavedView[]>) {
-    const dashboardViews = [...this.dashboardViews()]
-    moveItemInArray(dashboardViews, event.previousIndex, event.currentIndex)
-    this.dashboardViews.set(dashboardViews)
-
-    this.settingsService
-      .updateDashboardViewsSort(this.dashboardViews())
-      .subscribe({
-        next: () => {
-          this.toastService.showInfo($localize`Dashboard updated`)
-        },
-        error: (e) => {
-          this.toastService.showError($localize`Error updating dashboard`, e)
-        },
-      })
+    this.http.get<Results<Document>>(`${environment.apiBaseUrl}documents/?page_size=8&ordering=-added`).subscribe({
+      next: value => { this.documents.set(value.results); this.documentsLoading.set(false) },
+      error: () => { this.documentsError.set(true); this.documentsLoading.set(false) },
+    })
   }
 }

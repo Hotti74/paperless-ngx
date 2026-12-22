@@ -1,13 +1,29 @@
-.col-sidebar .row {
-  top: 4.75rem;
-}
-
-.dashboard-grid {
-  padding-bottom: 2rem;
-}
-
-@media (min-width: 1200px) {
-  .dashboard-main {
-    padding-right: 1rem;
-  }
-}
+.hotti-dashboard { color:#f8fafc; padding:24px 0 42px; max-width:1800px; }
+.hotti-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:24px; }
+.eyebrow { color:#818cf8; font-size:11px; font-weight:700; letter-spacing:.12em; margin:0 0 8px; }
+h1 { font-size:clamp(23px,2.1vw,30px); letter-spacing:-.03em; font-weight:700; margin:0 0 8px; }
+.hotti-heading p:last-child { color:#94a3b8; margin:0; }
+a { color:#a5b4fc; text-decoration:none; }
+a:hover { color:#f8fafc; }
+.hotti-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-bottom:20px; }
+.hotti-kpi,.hotti-documents,.hotti-upload { background:#131c31; border:1px solid #94a3b824; border-radius:12px; }
+.hotti-kpi { min-height:150px; padding:20px; display:flex; flex-direction:column; }
+.hotti-kpi span { color:#94a3b8; font-size:12px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; }
+.hotti-kpi strong { font-size:32px; line-height:1.2; margin:auto 0 6px; }
+.hotti-kpi small { color:#94a3b8; }
+.hotti-hilli-kpi strong { color:#ed5a61; }
+.hotti-workspace { display:grid; grid-template-columns:minmax(0,2fr) minmax(240px,1fr); gap:20px; align-items:start; }
+.hotti-documents,.hotti-upload { padding:20px; min-width:0; }
+.hotti-section-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:16px; }
+h2 { font-size:18px; font-weight:700; margin:0; }
+.hotti-table-wrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; }
+th { color:#94a3b8; font-size:12px; font-weight:600; text-align:left; padding:12px 10px; border-bottom:1px solid #94a3b824; }
+td { padding:16px 10px; border-bottom:1px solid #94a3b814; font-size:14px; }
+tr:last-child td { border-bottom:0; }
+td:first-child { min-width:220px; }
+.hotti-file-icon { display:inline-grid; place-items:center; width:30px; height:30px; margin-right:12px; border-radius:8px; background:#6366f122; color:#a5b4fc; }
+.hotti-state { color:#94a3b8; padding:36px 0; text-align:center; }
+.hotti-upload :host ::ng-deep .card { box-shadow:none; }
+@media (max-width:1450px) { .hotti-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .hotti-workspace { grid-template-columns:1fr; } }
+@media (max-width:700px) { .hotti-dashboard { padding-top:18px; } .hotti-heading { display:block; } .hotti-all-link { display:inline-block; margin-top:12px; } .hotti-kpis { gap:10px; } .hotti-kpi { min-height:125px; padding:14px; } .hotti-kpi strong { font-size:26px; } .hotti-documents,.hotti-upload { padding:14px; } }

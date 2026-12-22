@@ -1,6 +1,7 @@
 """Authenticated, same-origin bridge to the private Hilli service."""
 
 import json
+import ipaddress
 import os
 from urllib.parse import urlparse
 
@@ -26,7 +27,13 @@ def hilli_chat(request):
     parsed = urlparse(endpoint)
     if not endpoint or not token:
         return JsonResponse({"error": "Hilli is not configured"}, status=503)
-    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+    tailnet_http = False
+    if parsed.scheme == "http" and parsed.hostname:
+        try:
+            tailnet_http = ipaddress.ip_address(parsed.hostname) in ipaddress.ip_network("100.64.0.0/10")
+        except ValueError:
+            pass
+    if (parsed.scheme != "https" and not tailnet_http) or not parsed.hostname or parsed.username or parsed.password:
         return JsonResponse({"error": "Invalid Hilli endpoint"}, status=503)
 
     payload = {"message": message.strip(), "source": "paperless-ngx"}

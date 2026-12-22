@@ -9,22 +9,7 @@
     [ngClass]="{ 'slim': slimSidebarEnabled, '' : !slimSidebarEnabled }"
     routerLink="/dashboard"
     tourAnchor="tour.intro">
-      @if (!hasCustomBranding) {
-        <img class="hotti-logo" src="assets/hotti-logo.png" alt="hotti-ai-network" />
-        <pngx-brand-mark class="brand-mark brand-mark-slim d-none"></pngx-brand-mark>
-      } @else {
-        @if (customAppLogo) {
-          <img class="brand-logo" [src]="customAppLogo" alt="" />
-        } @else {
-          <pngx-brand-mark class="brand-mark"></pngx-brand-mark>
-        }
-        <div class="brand-copy ms-2 text-truncate" [class.d-md-none]="slimSidebarEnabled">
-          <span class="brand-title text-truncate">{{ appTitle }}</span>
-          @if (customAppTitle) {
-            <span class="byline text-uppercase font-monospace" i18n>by Paperless-ngx</span>
-          }
-        </div>
-      }
+      <img class="hotti-logo" src="/static/frontend/de-DE/assets/hotti-logo.png" alt="hotti-ai-network" />
     </a>
   </div>
   <div class="search-container flex-grow-1 py-2 pb-3 pb-sm-2 me-sm-auto order-3 order-sm-1"

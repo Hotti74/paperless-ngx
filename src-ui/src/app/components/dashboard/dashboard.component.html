@@ -1,65 +1,30 @@
-<pngx-page-header title="Dashboard" [subTitle]="subtitle" i18n-title tourAnchor="tour.dashboard"></pngx-page-header>
-
-<div class="row dashboard-grid g-4 pb-0">
-  <div class="col-12 col-lg-8 col-xl-9 mb-4 dashboard-main">
-    <div class="row row-cols-1 g-4"
-      cdkDropList
-      [cdkDropListDisabled]="settingsService.globalDropzoneActive()"
-      (cdkDropListDropped)="onDrop($event)"
-      >
-      @if (savedViewService.loading) {
-        <div class="col">
-          <div class="card shadow-sm bg-light">
-            <div class="card-header">
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="d-flex">
-                  <div class="ms-n2 me-1">
-                    <i-bs name="grip-vertical"></i-bs>
-                  </div>
-                  <h6 class="card-title mb-0"></h6>
-                </div>
-              </div>
-            </div>
-            <div class="card-body">&nbsp;</div>
-          </div>
-        </div>
-      }
-
-      @if (settingsService.offerTour()) {
-        <div class="col">
-          <pngx-welcome-widget (dismiss)="completeTour()"></pngx-welcome-widget>
-        </div>
-      }
-
-      <ng-container *pngxIfPermissions="{ action: PermissionAction.View, type: PermissionType.SavedView }">
-        @if (!settingsService.offerTour() && savedViewService.allViews.length === 0) {
-          <div class="col">
-            <div class="card shadow-sm bg-light opacity-50">
-              <div class="card-body">
-                <div class="text-center">
-                  <p class="mb-0 fst-italic"><i-bs name="info-circle" class="me-2"></i-bs><ng-container i18n>Hint: saved views can be created from the <a routerLink="/documents">documents list</a></ng-container></p>
-                </div>
-              </div>
-            </div>
-          </div>
-        }
-        @for (v of dashboardViews(); track v.id) {
-          <div class="col">
-            <pngx-saved-view-widget
-              [savedView]="v"
-              (cdkDragStarted)="onDragStart($event)"
-              (cdkDragEnded)="onDragEnd($event)"
-              >
-            </pngx-saved-view-widget>
-          </div>
-        }
-      </ng-container>
-    </div>
+<section class="hotti-dashboard">
+  <div class="hotti-heading">
+    <div><p class="eyebrow">HOTTI-AI-NETWORK · PAPERLESS</p><h1>Dashboard & Dokumenten-Management</h1><p>Deine Dokumente und Hilli an einem Ort.</p></div>
+    <a class="hotti-all-link" routerLink="/documents">Alle Dokumente ansehen →</a>
   </div>
-  <div class="col-12 col-lg-4 col-xl-3 col-sidebar dashboard-aside">
-    <div class="row row-cols-1 g-4 mb-4 sticky-lg-top z-0">
-      <pngx-upload-file-widget></pngx-upload-file-widget>
-      <pngx-statistics-widget *pngxIfPermissions="{ action: PermissionAction.View, type: PermissionType.UISettings }"></pngx-statistics-widget>
-    </div>
+
+  <div class="hotti-kpis">
+    <div class="hotti-kpi"><span>Dokumente gesamt</span><strong>{{ stats()?.documents_total == null ? '—' : (stats().documents_total | number) }}</strong><small>Aus Paperless</small></div>
+    <div class="hotti-kpi"><span>Posteingang</span><strong>{{ stats()?.documents_inbox == null ? '—' : (stats().documents_inbox | number) }}</strong><small>Dokumente zur Prüfung</small></div>
+    <div class="hotti-kpi"><span>Tags</span><strong>{{ stats()?.tag_count == null ? '—' : (stats().tag_count | number) }}</strong><small>In Paperless angelegt</small></div>
+    <div class="hotti-kpi hotti-hilli-kpi"><span>Hilli Companion</span><strong>✦</strong><small>Chat rechts öffnen</small></div>
   </div>
-</div>
+
+  <div class="hotti-workspace">
+    <section class="hotti-documents" *pngxIfPermissions="{ action: PermissionAction.View, type: PermissionType.Document }">
+      <div class="hotti-section-head"><div><span class="eyebrow">DMS</span><h2>Neueste Dokumente</h2></div><a routerLink="/documents">Dokumentenliste →</a></div>
+      @if (documentsLoading()) { <p class="hotti-state">Dokumente werden geladen …</p> }
+      @else if (documentsError()) { <p class="hotti-state">Die Dokumente konnten nicht geladen werden.</p> }
+      @else if (documents().length === 0) { <p class="hotti-state">Noch keine Dokumente vorhanden.</p> }
+      @else {
+        <div class="hotti-table-wrap"><table><thead><tr><th>Dokument</th><th>Hinzugefügt</th><th></th></tr></thead><tbody>
+          @for (doc of documents(); track doc.id) {
+            <tr><td><span class="hotti-file-icon">▤</span><a [routerLink]="['/documents', doc.id]">{{ displayName(doc) }}</a></td><td>{{ doc.added ? (doc.added | date:'dd.MM.yyyy') : '—' }}</td><td><a [routerLink]="['/documents', doc.id]" [attr.aria-label]="'Dokument öffnen: ' + displayName(doc)">↗</a></td></tr>
+          }
+        </tbody></table></div>
+      }
+    </section>
+    <section class="hotti-upload"><div class="hotti-section-head"><div><span class="eyebrow">AKTION</span><h2>Dokument hinzufügen</h2></div></div><pngx-upload-file-widget></pngx-upload-file-widget></section>
+  </div>
+</section>
