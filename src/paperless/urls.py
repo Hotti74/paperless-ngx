@@ -11,6 +11,7 @@ from django.urls import re_path
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.generic import RedirectView
+from .hilli_chat import hilli_chat
 from drf_spectacular.views import SpectacularAPIView
 from drf_spectacular.views import SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
@@ -92,6 +93,7 @@ api_router.register(r"processed_mail", ProcessedMailViewSet)
 
 
 urlpatterns = [
+    path("api/hilli/chat/", hilli_chat, name="hilli_chat"),
     re_path(
         r"^api/",
         include(

@@ -919,3 +919,22 @@ canvas.hiddenCanvasElement {
     display: block;
   }
 }
+
+/* hotti-ai-network Paperless shell */
+:root { --hotti-canvas:#0b1120; --hotti-shell:#0f172a; --hotti-surface:#131c31; --hotti-hover:#1a253d; --hotti-line:#94a3b824; --hotti-text:#f8fafc; --hotti-muted:#94a3b8; --hotti-amethyst:#6366f1; }
+body { --pngx-sidebar-expanded-width:260px; --bs-body-bg:#0b1120; --bs-body-color:#f8fafc; --bs-border-color:#94a3b82a; --bs-primary:#6366f1; --bs-primary-rgb:99,102,241; background:#0b1120; color:#f8fafc; }
+.navbar.bg-primary { background:#0f172a !important; border-bottom:1px solid var(--hotti-line); box-shadow:none !important; min-height:68px; }
+.sidebar { background:#0f172a !important; border-right:1px solid var(--hotti-line) !important; }
+.card,.dropdown-menu,.modal-content,.popover { background:#131c31; color:#f8fafc; border:1px solid var(--hotti-line); border-radius:12px; box-shadow:none; }
+.table { --bs-table-bg:#131c31; --bs-table-color:#f8fafc; --bs-table-border-color:#94a3b814; --bs-table-hover-bg:#1a253d; --bs-table-hover-color:#f8fafc; }
+.form-control,.form-select,.ng-select .ng-select-container { background-color:#1a253d !important; color:#f8fafc !important; border-color:var(--hotti-line) !important; border-radius:10px; }
+.btn-primary { background:#6366f1; border-color:#6366f1; }
+.btn-primary:hover { background:#818cf8; border-color:#818cf8; }
+.nav-link.active,.list-group-item.active { color:#f8fafc !important; background:#6366f122 !important; border-color:transparent !important; }
+.list-group-item { background:#131c31; color:#f8fafc; border-color:var(--hotti-line); }
+@media (max-width:767px) { body { --pngx-sidebar-expanded-width:100vw; } .navbar.bg-primary { min-height:60px; } }
+body { --pngx-primary:240,84%; --pngx-primary-lightness:68%; }
+@media (min-width:1200px) {
+  body:has(.hilli-panel) main.col-sidebar-expanded { width:calc(100% - var(--pngx-sidebar-expanded-width) - 370px); margin-right:370px !important; }
+  body:has(.hilli-panel) main.col-slim { width:calc(100% - 56px - 370px); margin-right:370px !important; }
+}

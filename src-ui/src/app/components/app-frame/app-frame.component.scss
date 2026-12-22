@@ -662,3 +662,6 @@ main {
 ::ng-deep .navItemDrag .position-absolute i-bs {
   display: none;
 }
+.hotti-brand { color:#f8fafc; font-weight:700; font-size:17px; letter-spacing:-.03em; white-space:nowrap; }
+.hotti-logo { width:210px; max-height:52px; object-fit:contain; object-position:left center; }
+@media (max-width:767px) { .hotti-logo { width:160px; max-height:42px; } }
